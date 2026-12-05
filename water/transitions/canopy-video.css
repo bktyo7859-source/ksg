@@ -1,0 +1,7 @@
+[data-canopy-loop] .pond-canopy__art{animation:none;transform:none;will-change:auto}
+[data-canopy-loop]>video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.pond-canopy__loop{position:absolute;inset:0;display:block;width:100%;height:100%;visibility:hidden;pointer-events:none}
+[data-canopy-loop][data-loop-ready="true"] .pond-canopy__loop{visibility:visible}
+[data-canopy-loop][data-loop-ready="true"] .pond-canopy__art{visibility:hidden}
+[data-theme="night"] [data-canopy-loop]{mix-blend-mode:normal}
+@media(prefers-reduced-motion:reduce){[data-canopy-loop] .pond-canopy__loop{display:none}[data-canopy-loop] .pond-canopy__art{visibility:visible}}

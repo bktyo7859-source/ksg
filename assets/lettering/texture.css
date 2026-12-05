@@ -1,0 +1,16 @@
+/* Independent grain strength: intro 95%, hero 78% (previously both 68%).
+   Native font/SVG silhouettes stay crisp; only the painted ink is masked. */
+.veluwe-intro__digits, .hero__headline {
+ -webkit-mask-size:520px 520px; mask-size:520px 520px;
+ -webkit-mask-repeat:repeat; mask-repeat:repeat;
+ -webkit-mask-position:center; mask-position:center;
+}
+.veluwe-intro__digits {
+ -webkit-mask-image:url('/assets/lettering/intro-ink-v03.webp');
+ mask-image:url('/assets/lettering/intro-ink-v03.webp');
+ -webkit-mask-size:600px 600px; mask-size:600px 600px;
+}
+.hero__headline {
+ -webkit-mask-image:url('/assets/lettering/hero-ink-v03.webp');
+ mask-image:url('/assets/lettering/hero-ink-v03.webp');
+}

@@ -1,0 +1,55 @@
+/* Phone art stays in its portrait composition. The canopy and flower bank
+   travel with the outgoing cabins and incoming shop, as they do on desktop. */
+@media(max-width:760px),(max-width:1000px) and (pointer:coarse){
+ .pond-story{--canopy-height:50vw;--exit-art-height:calc(106vw * 1024 / 2172);--pond-clear-scroll:clamp(110px,20svh,200px)}
+ /* Phone pond scroll, in three beats:
+    1. the full-screen pond pins behind the cabins; the leaves ride up on the
+       cabins' bottom edge until they reach the top of the screen and stop;
+    2. the flower bank rises from below and comes to rest on the bottom edge;
+    3. leaves, pond and bank leave the section together.
+    pond-life.js lifts the canopy out of the cabins into the pond story on
+    phones, so it can stick for the whole pond. There is no mask: the desktop
+    bank mask is a straight cut at source row 721 of 1024, reproduced with a
+    stopped background and a clipped bank, so phone scrolling stays on the
+    compositor. */
+ .heathland-reveal>.pond-story{--exit-cut:calc(100% - var(--exit-art-height) * 303 / 1024);--exit-rest:calc(var(--exit-art-height) * 303 / 1024);display:grid;grid-template-rows:auto calc(100svh + var(--pond-clear-scroll)) var(--exit-art-height);overflow-x:clip;
+  background:linear-gradient(to bottom,var(--paper,#f3e6c8) var(--exit-cut),transparent var(--exit-cut));
+  -webkit-mask-image:none;mask-image:none}
+ .hero + .heathland-reveal>.pond-story{background:linear-gradient(to bottom,transparent var(--hero-overlap),var(--paper,#f3e6c8) var(--hero-overlap),var(--paper,#f3e6c8) var(--exit-cut),transparent var(--exit-cut))}
+ .pond-story--canopy .pond-story__water{grid-area:1/1/4/2;position:sticky;top:0;z-index:1;display:block;height:100svh;margin:0 0 var(--exit-rest);background:var(--paper,#f3e6c8)}
+ .pond-story--canopy .pond-story__water .home-pond{height:100%;width:100%}
+ .pond-story--canopy .pond-story__space{display:block;grid-area:2/1/3/2}
+ .pond-story--canopy .stay-section__body{padding-bottom:120px}
+ .pond-story--canopy .pond-canopy{left:-25%;width:150%;height:var(--canopy-height);bottom:calc(var(--canopy-height) * -.4);opacity:1}
+ /* Sticks at the top until the pond releases: its bottom margin ends where the pond does. */
+ .pond-story--canopy>.pond-canopy{grid-area:2/1/4/2;align-self:start;position:sticky;top:0;bottom:auto;left:auto;z-index:4;width:auto;
+  margin:calc(var(--canopy-height) * -.6) -25% calc(100svh + var(--exit-rest) - var(--canopy-height))}
+ .pond-story--canopy>.pond-exit{grid-area:3/1/4/2;display:block;height:var(--exit-art-height);opacity:1;
+  clip-path:inset(-100vh -50% calc(100% * 303 / 1024) -50%)}
+ .shop-preview>.pond-bank{left:-3%;width:106%;opacity:1}
+ .shop-preview>.pond-bank>.pond-story__bank{left:0;width:100%;height:100%;object-fit:contain}
+ .pond-story__housing>.stay-fireflies,.pond-story__housing>.stay-firefly-reflection{display:none}
+ .home-pond .pond-phone-nav{display:none}
+ .pond-focus-mobile-stage{background:var(--paper,#f3e6c8)}
+ .home-pond .pond[data-art-profile]{background:transparent;overflow:hidden}
+ .home-pond .pond__scene{-webkit-mask-image:none;mask-image:none}
+ .home-pond .pond[data-art-profile]::before,.home-pond .pond[data-art-profile]::after{display:none}
+ .home-pond .pond__tools.pond__tree-control{left:16px;right:auto;bottom:24px}
+ .home-pond .pond__tree-control .pond__shake{min-height:44px}
+ body.pond-page[data-phone-pond],body.pond-page[data-phone-pond] main,[data-theme=night] body.pond-page[data-phone-pond],[data-theme=night] body.pond-page[data-phone-pond] main{background:var(--paper,#f3e6c8)}
+}
+@media(max-width:760px) and (orientation:portrait),(max-width:1000px) and (pointer:coarse) and (orientation:portrait){
+ .pond-story{--phone-pond-art:100svh;--pond-height:100svh}
+ .home-pond .pond[data-art-profile=portrait]{height:var(--pond-height,min(150vw,calc(100svh - 32px)))}
+ .home-pond .pond[data-art-profile=portrait] .pond__foreground{display:none}
+ .home-pond .pond[data-art-profile=portrait] .pond__tree{object-fit:fill}
+ .pond-focus-mobile-stage>.pond[data-art-profile=portrait]{height:100%}
+ body.pond-page[data-phone-pond] .home-pond .pond[data-art-profile=portrait]{--phone-pond-art:min(150vw,calc(100svh - 160px));--pond-height:var(--phone-pond-art);height:var(--pond-height)}
+ body.pond-page[data-phone-pond] .pond-focus-mobile-stage>.pond[data-art-profile=portrait]{height:100%}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:760px),(prefers-reduced-motion:reduce) and (max-width:1000px) and (pointer:coarse){
+ .heathland-reveal>.pond-story{display:block;-webkit-mask-image:none;mask-image:none}
+ .pond-story--canopy .pond-story__water{position:relative;top:auto;display:block;height:var(--pond-height);margin-top:0;margin-bottom:0}
+ .pond-story--canopy .pond-story__space{display:none}
+ .pond-story--canopy>.pond-canopy{position:relative;margin:calc(var(--canopy-height) * -.6) -25% calc(var(--canopy-height) * -.4)}
+}

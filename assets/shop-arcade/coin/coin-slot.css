@@ -1,0 +1,11 @@
+/* One painted coin is shared by the fox's receipt and the arcade. */
+.gold-coin{background:transparent url('/assets/shop-arcade/coin/gold-coin-v1.png') center/contain no-repeat;border:0;border-radius:0;box-shadow:none;color:transparent;font-size:0}
+.arcade-coin-slot{position:absolute;left:743px;top:616px;width:60px;height:64px;pointer-events:none;isolation:isolate;transform:none}
+.arcade-coin-slot__window{position:absolute;left:-20px;top:-150px;width:100px;height:204px;overflow:hidden;pointer-events:none}
+.arcade-coin-slot__coin{position:absolute;left:50px;top:182px;width:80px;height:80px;max-width:none;object-fit:contain;transform:translate(-50%,-50%);will-change:transform}
+.arcade-coin-slot__coin[hidden]{display:none}
+
+.arcade-coin-action{bottom:12px;z-index:2}
+.arcade-coin-action[hidden]{display:none}
+#arcadeView[data-coin-inserted=false] .arcade-help{display:none}
+#arcadeView[data-coin-inserting=true] .berry-screen-start{pointer-events:none}

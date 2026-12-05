@@ -1,0 +1,6 @@
+/* Saved run-cycle placement, shared by the site and HD preview. */
+html[data-intro-fox-placement] .veluwe-intro__runner {
+ left:var(--intro-fox-x) !important; top:var(--intro-fox-y) !important;
+ bottom:auto !important; width:var(--intro-fox-width) !important;
+ aspect-ratio:4/3 !important; transform:translate(-50%,-50%) !important;
+}

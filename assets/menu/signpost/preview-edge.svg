@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" preserveAspectRatio="none">
+  <defs>
+    <filter id="edge" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".095" numOctaves="3" seed="24" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <path filter="url(#edge)" fill="white" d="M62 71 C75 42 115 30 155 35 C190 38 207 11 247 16 C279 19 302 34 339 26 C375 17 396 40 437 29 C479 17 493 9 530 22 C568 35 594 13 629 19 C675 26 696 9 739 25 C772 38 799 28 834 40 C870 52 914 38 937 70 C951 90 946 117 961 143 C979 175 961 197 972 232 C985 268 964 287 976 322 C988 356 970 379 965 410 C960 440 941 442 927 470 C915 493 880 492 853 513 C827 534 793 521 759 545 C730 564 699 549 664 563 C629 576 603 558 568 571 C532 583 502 564 468 574 C432 583 405 567 366 579 C330 590 303 567 267 573 C231 579 205 557 170 559 C131 561 105 534 79 512 C57 494 55 461 34 438 C17 418 32 387 22 355 C10 320 33 298 23 265 C12 231 30 212 29 181 C28 149 49 135 47 107 C46 90 55 86 62 71 Z"/>
+</svg>

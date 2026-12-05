@@ -1,0 +1,3 @@
+html{-webkit-tap-highlight-color:transparent}
+html[data-input-modality=pointer] :focus{outline:none!important}
+html[data-input-modality=pointer] .pond-guide{outline:none!important}

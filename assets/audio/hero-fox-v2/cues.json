@@ -1,0 +1,77 @@
+{
+  "version": 2,
+  "video": "/assets/fox-day-silent-v3-packed.mp4",
+  "fps": 24,
+  "frames": 193,
+  "duration": 8.041666666666666,
+  "sampleRate": 48000,
+  "samples": 386000,
+  "channels": 2,
+  "sourceFiles": {
+    "yawn": {
+      "name": "a_cartoon_fox_yawns_#3-1793620346639.mp3",
+      "sha256": "dcdaa4f52bc8e8e76750f7b3e7ec3df66d251f6a0e783e387e3a233335858f56"
+    },
+    "licks": {
+      "name": "a_fox_softly_licking_#1-1793620062377.mp3",
+      "sha256": "24a89f0db4e6eab395fb4caa5510378311c622641842c15a9f28318387582ccf"
+    }
+  },
+  "cues": [
+    {
+      "name": "lick-1",
+      "source": "licks",
+      "sourceStart": 0.245,
+      "sourceEnd": 0.385,
+      "startFrame": 87,
+      "endFrame": 93,
+      "startSeconds": 3.625,
+      "endSeconds": 3.875,
+      "samples": 12000,
+      "atempoFactors": [
+        0.56
+      ],
+      "gain": 7.957001522747964
+    },
+    {
+      "name": "lick-2",
+      "source": "licks",
+      "sourceStart": 0.245,
+      "sourceEnd": 0.385,
+      "startFrame": 103,
+      "endFrame": 109,
+      "startSeconds": 4.291666666666667,
+      "endSeconds": 4.541666666666667,
+      "samples": 12000,
+      "atempoFactors": [
+        0.56
+      ],
+      "gain": 7.957001522747964,
+      "reusedFrom": "lick-1",
+      "movementEndFrame": 112
+    },
+    {
+      "name": "yawn-soft",
+      "source": "yawn",
+      "sourceStart": 0.26,
+      "sourceEnd": 1.205,
+      "startFrame": 118,
+      "endFrame": 171,
+      "startSeconds": 4.916666666666667,
+      "endSeconds": 7.125,
+      "samples": 106000,
+      "atempoFactors": [
+        0.5,
+        0.8558490566037736
+      ],
+      "gain": 1.7834921993817336
+    }
+  ],
+  "notes": [
+    "The second lick is an exact copy of the first: identical waveform, duration and pitch.",
+    "The first softer yawn is unchanged.",
+    "Fox effects gain is 0.015, one sixth of the previous soft level.",
+    "Gesture start frames and the complete 193-frame loop are unchanged."
+  ],
+  "playbackVolume": 0.015
+}

@@ -1,0 +1,5 @@
+.stay-page-backdrop{position:fixed;inset:0;z-index:2147483619;background:#f3e6c8;pointer-events:all}
+.stay-page-cover{position:fixed;z-index:2147483620;overflow:hidden;pointer-events:all}
+.stay-page-cover>img{display:block;width:100%;height:100%;object-fit:cover}
+html.is-stay-navigating{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.stay-page-cover,.stay-page-backdrop{display:none}}

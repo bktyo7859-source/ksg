@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+  <head><link rel="stylesheet" href="/assets/mobile/touch.css?v=65b717343b9ca613"><script src="/assets/mobile/touch.js?v=86473591c4a1fe55"></script><script src="/assets/media/alpha-video.js?v=5ad14e5e928d5ecd" defer></script><script src="/assets/media/arrows.js?v=7131e60ffa3b26c2" defer></script><link rel="stylesheet" href="/assets/motion/motion.css?v=34dcf42a530e687b"><script src="/assets/motion/motion.js?v=f25f76d7105abc29"></script><link rel="stylesheet" href="/assets/navigation/navigation.css?v=b7eb903802b745d2"><script src="/assets/audio/loop-player.js?v=e8439cd90df3d28e"></script><link rel="stylesheet" href="/assets/ultrawide/ultrawide.css?v=9e0f3f5feac5baa4"><script src="/assets/ultrawide/ultrawide.js?v=4c8d2825cddce3f7"></script><script src="/assets/navigation/navigation.js?v=b325f390039c9f3c"></script><link rel="stylesheet" href="/assets/shop-journey/journey.css?v=dbbf9dec459c82dd"><script src="/assets/shop-journey/boot.js?v=a511f5e3e543a0f5"></script><script data-veluwe-language-boot>try{const q=new URLSearchParams(location.search).get('lang');const saved=localStorage.getItem('veluwe-language');const lang=['en','nl'].includes(q)?q:saved==='nl'?'nl':'en';document.documentElement.lang=lang;document.documentElement.dataset.language=lang;if(q)localStorage.setItem('veluwe-language',lang);}catch(_){document.documentElement.lang='en';}</script><link rel="stylesheet" href="/assets/i18n/language.css?v=09d285e58a41b8c4"><script src="/assets/i18n/language.js?v=dba8d64daf7bd054" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      let leafArrival = false;
+      try {
+        const arrival = JSON.parse(sessionStorage.getItem('veluwe-leaf-arrival'));
+        leafArrival = Boolean(arrival && arrival.path === location.pathname + location.search && Date.now() - arrival.at < 15000);
+        if (leafArrival) document.documentElement.classList.add('leaf-arrival');
+      } catch (_) {}
+      (() => {
+        const query = new URLSearchParams(location.search).get('intro');
+        let seen = false;
+        try { seen = sessionStorage.getItem('veluwe-intro-seen-v1') === 'true'; } catch (_) {}
+        const historyVisit = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+        const active = query !== '0' && !leafArrival && !document.documentElement.classList.contains('door-arrival') && !historyVisit && (query === '1' || !seen);
+        window.__veluweIntroBoot = { active, forced: query === '1', started: performance.now() };
+        if (!active) return;
+        document.documentElement.classList.add('is-intro-loading');
+        const still = window.veluweMotion?.query.matches ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
+        for (const href of ['/assets/intro/welcome-background-v1.webp', still ? '/assets/intro/fox-running-hd-poster-v2.webp' : '/assets/intro/fox-running-v2.webp']) {
+          const preload = document.createElement('link');
+          preload.rel = 'preload'; preload.as = 'image'; preload.href = href; preload.fetchPriority = 'high';
+          document.head.append(preload);
+        }
+        // Also recovers if the external intro script fails to download.
+        setTimeout(() => {
+          if (!document.documentElement.classList.contains('is-intro-loading')) return;
+          if (window.veluweIntro) return;
+          document.documentElement.classList.remove('is-intro-loading', 'intro-mounted');
+          document.querySelector('#veluwe-intro')?.setAttribute('hidden', '');
+          document.querySelectorAll('[data-after-intro-href]').forEach(image => { if (image.dataset.afterIntroDay) { image.dataset.stayDay = image.dataset.afterIntroDay; delete image.dataset.afterIntroDay; } image.setAttribute('href', window.veluweStayArtwork?.(image.dataset.afterIntroHref) || image.dataset.afterIntroHref); delete image.dataset.afterIntroHref; });
+          document.querySelectorAll('[data-intro-inert]').forEach(el => { el.inert = false; delete el.dataset.introInert; });
+          if (document.body) document.body.style.overflow = '';
+        }, 18000);
+      })();
+    </script>
+    <style>html.is-intro-loading{background:#0756a6}html.is-intro-loading body{overflow:hidden}html.is-intro-loading main{visibility:hidden}html.is-intro-loading:not(.intro-mounted)::before{content:"";position:fixed;inset:0;z-index:2147483630;background:#0756a6;pointer-events:all}</style>
+    <meta name="theme-color" content="#F3E6C8">
+    <meta name="description" content="A little cabin between woods and heathland. Discover the Veluwe and step outside.">
+    <title>Keshrangan Home Stays â€” woods, heathland, cabins</title>
+
+    <script>
+      try {
+        const requested = new URLSearchParams(location.search).get('theme');
+        const saved = localStorage.getItem('veluwe-scene-theme');
+        document.documentElement.dataset.theme = ['day', 'night'].includes(requested) ? requested : window.veluweIncomingTheme || (saved === 'night' ? 'night' : 'day');
+        if (document.documentElement.dataset.theme === 'night') {
+          const preload = document.createElement('link');
+          preload.rel = 'preload'; preload.as = 'image'; preload.href = '/assets/performance-lossless/01-sky.webp';
+          document.head.append(preload);
+        }
+      } catch (_) {}
+    </script>
+
+    <link rel="stylesheet" href="/site.css?v=23b8d4b9b224dd99">
+    <link rel="preload" as="font" href="/outputs/veluwe-font/VeluweDisplay-Regular.woff2?v=0.4-16faabf3f13c" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/painted-button/button.css?v=ad38046a0ff56335">
+    <link rel="stylesheet" href="/assets/hero-copy/layout.css?v=49d6348af6b6495a">
+    <link rel="stylesheet" href="/assets/hero/foliage-video.css?v=d0130444f4db780f">
+    <link rel="stylesheet" href="/assets/cursor/cursor.css?v=6f17ba93c93786e3">
+    <link rel="stylesheet" href="/assets/leaf-transition/transition.css?v=f25ed02a15364aab">
+    <link rel="stylesheet" href="/assets/fireflies/fireflies.css?v=d725d34967fd7d38">
+    <link rel="stylesheet" href="/assets/bees/flowers/flowers.css?v=e5cbe8057ad865f7">
+    <link rel="stylesheet" href="/assets/audio/sound.css?v=34380bc9b0dc3dc1">
+    <link rel="stylesheet" href="/assets/intro/intro.css?v=a053d28b156e3a54">
+    <script src="/assets/leaf-transition/transition.js?v=939dadb3e7f0f787" defer></script>
+    <script src="/assets/intro/intro.js?v=11377ee073f37437" defer></script>
+    <link rel="stylesheet" href="/assets/intro/welcome.css?v=9fdb81db2b270989">
+      <link rel="stylesheet" href="/assets/intro/placement.css?v=4a8dfd3287aa45c4">
+    <script src="/assets/intro/placement.js?v=ed9810b986a10052"></script>
+      <link rel="stylesheet" href="/assets/lettering/texture.css?v=0aee7cc955586c25">
+      <link rel="stylesheet" href="/assets/hero-life/life.css?v=ce3e6db18b5ca336">
+    <link rel="stylesheet" href="/assets/section-transition/compare.css?v=ea4726a7a3e53a15">
+    <script src="/assets/stays/day-night.js?v=c97d98d484f0009d&amp;loading=20261029-1"></script><script src="/assets/stays/painting-opening.js?v=c6c1ea6afb81f439&amp;loading=20261029-1" defer></script>
+    <link rel="stylesheet" href="/assets/stays/day-night.css?v=3362179692c77596">
+    <link rel="stylesheet" href="/assets/stays/card-video.css?v=e95b3aa6ef2bb02e">
+    <script src="/assets/stays/card-video.js?v=f6425f36a9fdbeb5&amp;loading=20261029-1" defer></script>
+    <link rel="stylesheet" href="/assets/stays/entrance.css?v=647e0023bf28901a">
+    <script src="/assets/stays/entrance.js?v=36ce51b49cf0987c" defer></script>
+  <link rel="stylesheet" href="/assets/menu/menu.css?v=cc0c15e548658065"><script src="/assets/menu/menu.js?v=a261008f9cc8489e" defer></script><link rel="stylesheet" href="/assets/menu/signpost/woodland-portal.css?v=b258fd732b7092b7"><script src="/assets/menu/signpost/woodland-portal.js?v=d4315c80dd8decc5" defer></script><link rel="stylesheet" href="/assets/menu/options.css?v=0651d7bf1c7e765a"><link rel="stylesheet" href="/assets/menu/behavior.css?v=c5e9e65f499436c6"><link rel="stylesheet" href="/assets/menu/motion.css?v=d00e85d67f7c0ca4"><link rel="stylesheet" href="/assets/stays/heidehuis-transition.css?v=4aaf5fd3ee78e72a"><script src="/assets/stays/heidehuis-transition.js?v=76ca87cf297de72d" defer></script><link rel="stylesheet" href="/assets/stays/cabin-detail/cabin-transition.css?v=32249429fba3c223"><script src="/assets/stays/cabin-detail/cabin-transition.js?v=b1e8ba5c0721ac6a" defer></script>
+<script src="/assets/shop-journey/journey.js?v=a7274095ebdeae42" defer></script><link rel="stylesheet" href="/assets/smooth-scroll/lenis.css?v=2f668ae84a668327"><link rel="stylesheet" href="/assets/smooth-scroll/scroll.css?v=8915dfdcdc8db529"><link rel="stylesheet" href="/water/home-pond.css?v=40b68fc99404c573"><link rel="stylesheet" href="/water/transitions/pond-journey.css?v=d424d7de124270dc"><script src="/water/surface-impact.js?v=fc1489cf99d32c40" defer></script><script src="/water/home-pond.js?v=b706c7f479b701fd" defer></script><link rel="stylesheet" href="/water/field-guide.css?v=752fe4dc5f666405"><script src="/water/field-guide.js?v=a5f0aaefdda01da7" defer></script><link rel="stylesheet" href="/assets/performance/homepage.css?v=541e29c836fc6138"><script src="/assets/performance/ambient.js?v=35e6ae7044c3659e" defer></script><link rel="stylesheet" href="/water/transitions/canopy-video.css?v=63ea8310e41aa6c5"><script src="/water/transitions/canopy-video.js?v=c8ce19d6a5a89e2f" defer></script><link rel="stylesheet" href="/assets/shop-preview/section.css?v=dad08373bd74802d"><script src="/assets/shop-preview/section.js?v=5a974231edc5db41&amp;loading=20261029-1" defer></script><link rel="stylesheet" href="/assets/typography/system.css?v=8ef64995e90057e5"><link rel="stylesheet" href="/assets/footer/footer.css?v=cc1bb28f7c782cce"><script src="/assets/fireflies/field.js?v=a8027403689492bd" defer></script><script src="/assets/footer/footer.js?v=30f0049a6933534e" defer></script><link rel="stylesheet" href="/water/night/pond-night.css?v=f09afbda0f11004b"><link rel="stylesheet" href="/assets/mobile/home-pond.css?v=82f38d7efaf0af9c"><link rel="stylesheet" href="/assets/mobile/pond-portrait.css?v=611b638499468477"><link rel="stylesheet" href="/assets/mobile/polish.css?v=d8078f4ad3448366"><script src="/assets/mobile/pond-life.js?v=58e700f43aa3a2a0" defer></script><!-- veluwe-metadata:start -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/metadata/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/metadata/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/metadata/icon-180.png" sizes="180x180">
+<link rel="manifest" href="/assets/metadata/site.webmanifest">
+<meta name="application-name" content="Veluwe">
+<meta name="author" content="onform.studio">
+<link rel="canonical" href="https://stayveluwe.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Veluwe">
+<meta property="og:title" content="Veluwe â€” woods, heathland, cabins">
+<meta property="og:description" content="A little cabin between woods and heathland. Discover the Veluwe and step outside.">
+<meta property="og:url" content="https://stayveluwe.com/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:image" content="https://stayveluwe.com/assets/metadata/cards/home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Veluwe: a painted fox and nature cabin among woodland and heather.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Veluwe â€” woods, heathland, cabins">
+<meta name="twitter:description" content="A little cabin between woods and heathland. Discover the Veluwe and step outside.">
+<meta name="twitter:image" content="https://stayveluwe.com/assets/metadata/cards/home.jpg">
+<meta name="twitter:image:alt" content="Veluwe: a painted fox and nature cabin among woodland and heather.">
+<script src="/assets/metadata/metadata.js?v=b5cf470877871cdd" defer></script>
+<!-- veluwe-metadata:end -->
+</head>
+  <body data-typography="home">
+    <section id="veluwe-intro" class="veluwe-intro" aria-label="Welcome to the Veluwe" data-phase="idle" hidden>
+      <div class="veluwe-welcome" data-welcome tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-description welcome-hint" translate="no" hidden>
+        <img class="veluwe-welcome__art" data-src="/assets/intro/welcome-background-v1.webp" alt="" width="1672" height="941" fetchpriority="high" decoding="async" draggable="false">
+        <div class="veluwe-welcome__copy">
+          <h2 class="veluwe-welcome__title" id="welcome-title"><span data-welcome-en="LISTEN TO" data-welcome-nl="LUISTER NAAR">LISTEN TO</span><span data-welcome-en="THE VELUWE" data-welcome-nl="DE VELUWE">THE VELUWE</span></h2>
+          <p class="veluwe-welcome__intro" id="welcome-description" data-welcome-en="This little world is best experienced with sound." data-welcome-nl="Dit kleine wereldje beleef je het mooist met geluid.">This little world is best experienced with sound.</p>
+          <p class="veluwe-welcome__hint" id="welcome-hint" data-welcome-en="Once inside, use the controls to adjust the volume, change language or mute the sound." data-welcome-nl="Eenmaal binnen kun je het volume aanpassen, van taal wisselen of het geluid uitzetten.">Once inside, use the controls to adjust the volume, change language or mute the sound.</p>
+          <div class="veluwe-welcome__actions">
+            <button class="fox-button veluwe-welcome__enter" type="button" data-welcome-sound="true" data-fox-stretch data-fox-button data-fox-variant="03" data-fox-motion="ribbon" data-fox-label="ENTER WITH SOUND"><span data-welcome-en="ENTER WITH SOUND" data-welcome-nl="VERDER MET GELUID">ENTER WITH SOUND</span><svg viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M2 14h33M24 3l12 11-12 11" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="veluwe-welcome__quiet" type="button" data-welcome-sound="false" data-welcome-en="Continue without sound" data-welcome-nl="Verder zonder geluid">Continue without sound</button>
+          </div>
+        </div>
+      </div>
+      <div class="veluwe-intro__loading-view" data-intro-loading-view>
+      <div class="veluwe-intro__art" aria-hidden="true">
+        <div class="veluwe-intro__track veluwe-intro__track--background" data-intro-track="background">
+          <img class="veluwe-intro__tile" data-intro-layer="/assets/intro/background-v2.webp" alt="" decoding="async" fetchpriority="high" draggable="false">
+          <img class="veluwe-intro__tile" data-intro-layer="/assets/intro/background-v2.webp" alt="" decoding="async" draggable="false">
+          <img class="veluwe-intro__tile" data-intro-layer="/assets/intro/background-v2.webp" alt="" decoding="async" draggable="false">
+          <img class="veluwe-intro__tile" data-intro-layer="/assets/intro/background-v2.webp" alt="" decoding="async" draggable="false">
+        </div>
+        <div class="veluwe-intro__track veluwe-intro__track--midground" data-intro-track="midground">
+          <img class="veluwe-intro__tile" data-intro-layer="/assets/intro/midground-v2.webp" alt="" decoding="async" draggable="false">
+          <img class="veluwe-intro__tile" data-intro-layer="/assets/intro/midground-v2.webp" alt="" decoding="async" draggable="false">
+          <img class="veluwe-intro__tile" data-intro-layer="/assets/intro/midground-v2.webp" alt="" decoding="async" draggable="false">
+          <img class="veluwe-intro__tile" data-intro-layer="/assets/intro/midground-v2.webp" alt="" decoding="async" draggable="false">
+        </div>
+      </div>
+      <div class="veluwe-intro__percentage" role="progressbar" aria-label="Loading the Veluwe" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <svg class="veluwe-intro__digits" data-intro-digits viewBox="0 0 149 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+      </div>
+      <div class="veluwe-intro__percentage veluwe-intro__percentage--front" aria-hidden="true">
+        <svg class="veluwe-intro__digits" data-intro-front-digit viewBox="0 0 289 100" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="veluwe-intro__runner" data-intro-runner aria-hidden="true"></div>
+      <div class="veluwe-intro__art" aria-hidden="true"><img class="veluwe-intro__layer veluwe-intro__layer--foreground" data-intro-layer="/assets/intro/foreground-v2.webp" alt="" decoding="async" draggable="false"></div>
+      <span class="sr-only" data-intro-announcement role="status" aria-live="polite"></span>
+      </div>
+    </section>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__scene">
+          <img class="hero__plane hero__sky hero__day-plane" src="/assets/performance-lossless/01-background.webp" alt="" width="1672" height="941" draggable="false">
+          <img class="hero__plane hero__sky hero__night-plane" data-night-src="/assets/performance-lossless/01-sky.webp" alt="" width="1672" height="941" draggable="false">
+          <div class="hero__copy-window">
+            <h1 id="hero-title" class="hero__headline" data-layout-item="headline" aria-label="Keshrangan Home Stays"><span>KESHRANGAN</span><span>HOME STAYS</span></h1>
+          </div>
+          <div class="hero__controls-window"><a class="fox-button hero__cta" href="/shop/" data-leaf-link data-fox-button data-fox-variant="03" data-fox-motion="ribbon" data-fox-label="Nearby places" data-layout-item="button" aria-label="Explore nearby places"><span class="fox-button__fallback" aria-hidden="true"></span><span class="hero__cta-label" aria-hidden="true">Nearby places <span>&rarr;</span></span></a></div>
+          <!-- Only the original 96-pixel edge crop fills the space exposed by placement. -->
+          <img class="hero__plane hero__landscape-edge" src="/assets/hero/venrand-edge.png" alt="" width="96" height="941" draggable="false">
+          <img class="hero__plane hero__landscape hero__day-plane" src="/assets/performance-lossless/02-venrand.webp" alt="" width="1672" height="941" draggable="false">
+          <img class="hero__plane hero__landscape hero__night-plane" data-lighting="original-art" src="/assets/performance-lossless/02-venrand.webp" alt="" width="1672" height="941" draggable="false">
+
+          <!-- Keep foliage and fox registered; moving leaves retain the saved fox overlap. -->
+          <div class="hero__foreground" aria-hidden="true">
+            <img class="hero__plane hero__behind" src="/assets/performance-lossless/foliage-behind-fox.webp" alt="" width="1672" height="941" draggable="false">
+            <img class="hero__plane hero__fox" src="/assets/performance-lossless/03-fox.webp" alt="" width="1672" height="941" draggable="false">
+            <img class="hero__plane hero__front" src="/assets/hero/foliage-front-no-bees-v01.webp" alt="" width="1672" height="941" draggable="false">
+            <video class="hero__video-source" muted loop playsinline preload="none" tabindex="-1" data-target-x="957" data-target-y="229" data-target-width="778.2" data-target-height="716.4"></video>
+            <video class="hero__foliage-source" data-foliage-video data-hero-foliage-video data-src="/assets/hero/foliage-frame-v1.webm" data-packed-src="/assets/hero/foliage-frame-v2-packed.mp4" width="1920" height="1080" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+            <canvas class="hero__foliage-canvas" data-hero-foliage-canvas width="1920" height="1080" aria-hidden="true"></canvas>
+            <img class="hero__sleep-source" data-night-src="/assets/hero/sleeping-fox-v02.webp" alt="" width="800" height="562" hidden>
+            <video class="hero__sleep-video-source" data-src="/assets/hero/sleeping-fox-v02-packed.mp4?v=1" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" width="800" height="562"></video>
+            <canvas class="hero__composite hero__composite--day" width="1672" height="941"></canvas>
+            <canvas class="hero__composite hero__composite--night" width="1672" height="941"></canvas>
+          </div>
+        </div>
+
+        <header class="site-header">
+
+          <div class="site-header__actions">
+            <a class="site-header__art" href="/shop/" data-leaf-link>Nearby &nearr;</a>
+
+            <div class="theme-switch" role="group" aria-label="Day or night mode">
+              <button type="button" data-scene-theme="day" aria-pressed="true">Day</button>
+              <button type="button" data-scene-theme="night" aria-pressed="false" disabled>Night</button>
+            </div>
+            <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Turn sound on" title="Turn sound on">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path class="sound-toggle__waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-toggle__mute" d="m16 9 6 6m0-6-6 6"/></svg>
+              <span data-sound-label>Sound off</span>
+            </button>
+          </div>
+        </header>
+        <button class="hero-layout-toggle" type="button" hidden aria-expanded="false" aria-controls="hero-layout-panel">Position text &amp; button â†—</button>
+        <section class="hero-layout-panel" id="hero-layout-panel" aria-label="Text and button placement" hidden>
+          <header><strong>Create your composition</strong><button type="button" data-layout-close aria-label="Close placement panel">Ã—</button></header>
+          <p>Drag the text or button, or use the sliders.</p>
+          <div class="hero-layout-tabs" role="group" aria-label="Choose what to adjust"><button type="button" data-layout-select="headline" aria-pressed="true">Text</button><button type="button" data-layout-select="button" aria-pressed="false">Button</button></div>
+          <label>Horizontal <output data-layout-output="x"></output><input type="range" data-layout-field="x" aria-label="Horizontal position" min="0" max="100" step=".1"></label>
+          <label>Vertical <output data-layout-output="y"></output><input type="range" data-layout-field="y" aria-label="Vertical position" min="0" max="100" step=".1"></label>
+          <label><span data-layout-size-label>Font size</span> <output data-layout-output="size"></output><input type="range" data-layout-field="size" aria-label="Size" min="5" max="28" step=".1"></label>
+          <footer><button type="button" data-layout-reset>Reset</button><button type="button" data-layout-export>Download placement â†“</button></footer>
+          <a href="/outputs/veluwe-fox-loop-hd-v01/place.html">Position intro fox â†—</a><small data-layout-status>Saved automatically in this browser.</small>
+        </section>
+        <span class="sr-only" id="scene-status" role="status" aria-live="polite"></span>
+        <span class="sr-only" id="sound-status" role="status" aria-live="polite"></span>
+        <div id="scene-ambience" data-day-src="/assets/audio/day-bees-v3.wav" data-night-src="/assets/audio/night-sleeping-fox.wav" hidden></div>
+        <div id="fox-licks" data-src="/assets/audio/hero-fox-v2/day-fox-sync.wav" data-volume="0.015" data-cues="/assets/audio/hero-fox-v2/cues.json" hidden></div>
+        <div id="scene-music" data-day-src="/assets/audio/music/almost-new.mp3" data-night-src="/assets/audio/music/midvinter.mp3" data-day-volume="0.035" data-night-volume="0.02875" hidden></div>
+        <button class="music-credits-link" type="button" data-music-credits aria-haspopup="dialog">Music credits</button>
+      </section>
+      <div class="heathland-reveal shop-reveal">
+      <div class="pond-story pond-story--canopy">
+        <div class="pond-story__housing">
+      <section class="stay-section" id="huisjes" aria-labelledby="stays-title">
+        <div class="section-divider foliage-transition" data-section-divider="03a" data-title="Mosrand Â· geselecteerd" style="top:-26.5625vw" aria-hidden="true">
+          <img src="/assets/performance-lossless/section-transition-02.webp" alt="" width="1536" height="1024" decoding="async" fetchpriority="low" draggable="false">
+          <video data-foliage-video data-src="/assets/hero/foliage-transition-v1.webm" data-packed-src="/assets/hero/foliage-transition-v2-packed.mp4" width="1920" height="1080" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+          <canvas width="1920" height="1080" aria-hidden="true"></canvas>
+        </div>
+<svg class="stay-definitions" aria-hidden="true" width="0" height="0"><defs>
+<symbol id="stay-guests" viewBox="0 0 40 36"><path d="M13 16c-5 0-9 4-9 10v6h18v-6c0-6-4-10-9-10Zm0-15a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm17 14c-3 0-5 1-7 4 2 3 3 7 2 13h13v-6c0-6-3-10-8-11Zm0-13a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></symbol>
+<symbol id="stay-arrow" viewBox="0 0 40 32"><path d="M3 16h32M24 4l12 12-12 12" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+        <div class="stay-section__body">
+          <header class="stay-section__heading"><div><h2 id="stays-title">A CABIN FOR YOU</h2><p class="stay-section__intro">Between woods, heathland and water.</p></div></header>
+          <div class="stay-gallery" role="group" aria-label="Our three nature cabins">
+            <div class="stay-track"><article class="stay-card" data-stay="boshuis"><a class="stay-card__link" href="/verkennen/boshuis/" data-stay-link aria-label="Explore the Woodland Cabin â€” 2 to 4 guests, in the woods">
+<span class="stay-card__visual"><span class="stay-card__scene"><svg class="stay-card__art" viewBox="0 0 488 600" role="img" aria-label="Painted Woodland Cabin, in the woods" data-stay-art><defs><clipPath id="stay-frame-0"><path transform="scale(1 1.060070671378)" d="M8 18C70 6 112 8 158 18C236 35 316 8 365 12C407 16 444 26 480 18C472 150 488 245 480 315C472 390 486 470 480 550C410 562 350 560 289 550C205 534 145 560 85 554C48 548 24 542 8 550C13 470 2 390 8 315C14 235 1 155 8 18Z"/></clipPath></defs><g clip-path="url(#stay-frame-0)"><image class="stay-card__painting" data-after-intro-day="/assets/stays/houses/boshuis-painted-v01.webp" data-after-intro-href="/assets/stays/houses/boshuis-painted-v01.webp" x="-132.963" y="0" width="1066.100" height="600"/></g></svg><span class="stay-card__motion"><video class="stay-card__video" data-stay-card-video data-day-src="/assets/stays/houses/boshuis-card-day-v01.mp4" data-night-src="/assets/stays/houses/boshuis-card-night-v01.mp4" width="800" height="984" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video></span></span></span>
+<h3>WOODLAND CABIN</h3><div class="stay-card__details"><span class="stay-card__fact"><svg aria-hidden="true"><use href="#stay-guests"/></svg><span>2â€“4 guests</span></span><span class="stay-card__fact stay-card__setting"><img class="stay-setting-icon" src="/assets/stays/icons/01-bos.png" width="96" height="96" alt="" loading="lazy" decoding="async"><span>In the woods</span></span><span class="stay-card__arrow"><svg aria-hidden="true"><use href="#stay-arrow"/></svg></span></div></a></article><article class="stay-card" data-stay="heidehuis"><a class="stay-card__link" href="/verkennen/heidehuis/" data-stay-link aria-label="Explore the Heathland Cottage â€” 2 to 4 guests, on the heathland">
+<span class="stay-card__visual"><span class="stay-card__scene"><svg class="stay-card__art" viewBox="0 0 488 600" role="img" aria-label="Painted Heathland Cottage, on the heathland" data-stay-art><defs><clipPath id="stay-frame-1"><path transform="scale(1 1.060070671378)" d="M8 18C80 32 128 10 192 15C250 21 287 5 344 12C401 22 445 6 480 18C488 145 472 245 480 315C488 415 474 475 480 550C416 537 374 545 318 555C249 570 188 542 128 548C73 555 37 561 8 550C14 470 0 390 8 315C16 245 0 150 8 18Z"/></clipPath></defs><g clip-path="url(#stay-frame-1)"><image class="stay-card__painting" data-after-intro-day="/assets/stays/houses/heidehuis-painted-v01.webp" data-after-intro-href="/assets/stays/houses/heidehuis-painted-v01.webp" x="-132.963" y="0" width="1066.100" height="600"/></g></svg><span class="stay-card__motion"><video class="stay-card__video" data-stay-card-video data-day-src="/assets/stays/houses/heidehuis-card-day-v01.mp4" data-night-src="/assets/stays/houses/heidehuis-card-night-v01.mp4" width="800" height="984" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video></span></span></span>
+<h3>HEATHLAND COTTAGE</h3><div class="stay-card__details"><span class="stay-card__fact"><svg aria-hidden="true"><use href="#stay-guests"/></svg><span>2â€“4 guests</span></span><span class="stay-card__fact stay-card__setting"><img class="stay-setting-icon" src="/assets/stays/icons/02-heide.png" width="96" height="96" alt="" loading="lazy" decoding="async"><span>On the heathland</span></span><span class="stay-card__arrow"><svg aria-hidden="true"><use href="#stay-arrow"/></svg></span></div></a></article><article class="stay-card" data-stay="waterhuis"><a class="stay-card__link" href="/verkennen/waterhuis/" data-stay-link aria-label="Explore the Lakeside Cabin â€” 2 to 4 guests, by the water">
+<span class="stay-card__visual"><span class="stay-card__scene"><svg class="stay-card__art" viewBox="0 0 488 600" role="img" aria-label="Painted Lakeside Cabin, by the water" data-stay-art><defs><clipPath id="stay-frame-2"><path transform="scale(1 1.060070671378)" d="M8 18C72 8 133 28 195 16C257 3 303 24 362 17C414 10 448 11 480 18C486 150 474 245 480 315C486 395 475 485 480 550C420 564 366 553 305 546C235 535 173 565 111 553C65 544 33 545 8 550C2 475 16 415 8 315C0 245 16 145 8 18Z"/></clipPath></defs><g clip-path="url(#stay-frame-2)"><image class="stay-card__painting" data-after-intro-day="/assets/stays/houses/waterhuis-painted-v01.webp" data-after-intro-href="/assets/stays/houses/waterhuis-painted-v01.webp" x="-450.918" y="0" width="1066.100" height="600"/></g></svg><span class="stay-card__motion"><video class="stay-card__video" data-stay-card-video data-day-src="/assets/stays/houses/waterhuis-card-day-v01.mp4" data-night-src="/assets/stays/houses/waterhuis-card-night-v01.mp4" width="800" height="984" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video></span></span></span>
+<h3>LAKESIDE CABIN</h3><div class="stay-card__details"><span class="stay-card__fact"><svg aria-hidden="true"><use href="#stay-guests"/></svg><span>2â€“4 guests</span></span><span class="stay-card__fact stay-card__setting"><img class="stay-setting-icon" src="/assets/stays/icons/03-water.png" width="96" height="96" alt="" loading="lazy" decoding="async"><span>By the water</span></span><span class="stay-card__arrow"><svg aria-hidden="true"><use href="#stay-arrow"/></svg></span></div></a></article></div>
+          </div>
+        </div>
+
+      </section>
+          <div class="pond-canopy" data-canopy-loop aria-hidden="true">
+            <img class="pond-canopy__art" src="/water/transitions/canopy-loop-v1.webp" alt="" width="1536" height="512" loading="lazy" decoding="async">
+            <video data-alpha-src="/water/transitions/canopy-loop-v1.webm" data-packed-src="/water/transitions/canopy-loop-v1-packed.mp4" width="1536" height="512" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+            <canvas class="pond-canopy__loop" width="1536" height="512" aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <div class="pond-story__water">
+<section class="home-pond" id="water" data-home-pond aria-labelledby="water-title">
+  <h2 id="water-title" class="sr-only">Pond wildlife</h2>
+  <div class="pond" id="pond" data-engine="loading" data-cursor-effects="controls-only">
+    <img class="pond__painting" src="/water/pond-wildlife-clean-v1-lossless.webp" data-day-src="/water/pond-wildlife-clean-v1-lossless.webp" data-night-src="/water/night/pond-moonlight-v1.webp" alt="A painted pond with a frog on a mossy stone, a dragonfly on a reed, and five tadpoles underwater." fetchpriority="low" loading="lazy" decoding="async" draggable="false">
+    <canvas class="pond__water" aria-hidden="true"></canvas>
+    <video class="pond__frog" src="/water/frog-loop-v1.webm" data-poster="/water/frog-poster-v1.webp" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <img class="pond__tree" loading="lazy" src="/water/tree-autumn-layer-v1.webp" alt="" aria-hidden="true" width="1586" height="992" decoding="async" draggable="false">
+    <img class="pond__foreground" loading="lazy" src="/water/reeds-clean-v3.webp" alt="" aria-hidden="true" width="1586" height="992" decoding="async" draggable="false">
+    <video class="pond__dragonfly-video" src="/water/dragonfly-loop-v1.webm" data-poster="/water/dragonfly-poster-v1.webp" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video class="pond__tadpoles" src="/water/tadpoles-loop-v1.webm" data-poster="/water/tadpoles-poster-v1.webp" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <button class="map-marker" data-animal="frog" data-x=".24" data-y=".76" aria-label="Moor frog" aria-controls="animal-card" aria-expanded="false"><span class="map-marker__badge"></span><span class="map-marker__dot" aria-hidden="true"></span><span class="map-marker__label">Moor frog</span></button>
+    <button class="map-marker" data-animal="dragonfly" data-x=".815" data-y=".38" aria-label="Dragonfly" aria-controls="animal-card" aria-expanded="false"><span class="map-marker__badge"></span><span class="map-marker__dot" aria-hidden="true"></span><span class="map-marker__label">Dragonfly</span></button>
+    <button class="map-marker" data-animal="tadpoles" data-x=".70" data-y=".84" aria-label="Tadpoles" aria-controls="animal-card" aria-expanded="false"><span class="map-marker__badge"></span><span class="map-marker__dot" aria-hidden="true"></span><span class="map-marker__label">Tadpoles</span></button>
+    <div class="pond__tools pond__tree-control" role="group" aria-label="Tree interaction"><button id="shake-tree" class="pond__shake" type="button" data-cursor-effects="none" aria-label="Shake tree" title="Shake tree"><span class="pond__shake-art" aria-hidden="true"><img src="/water/shake-oak-icon-v1.png" width="192" height="192" alt="" loading="lazy" decoding="async" draggable="false"></span><span data-shake-label>Shake tree</span><svg class="pond__shake-gust" viewBox="0 0 20 24" aria-hidden="true"><path d="M2 7c8-5 12 1 5 4M3 15c10-4 14 3 5 4"/></svg></button></div>
+  </div>
+  <aside class="water-card" id="animal-card" tabindex="-1" role="region" aria-labelledby="animal-title" hidden>
+    <img class="water-card__paper" loading="lazy" decoding="async" src="/verkennen/heidehuis/illustrations/waymarkers-v2/paper-card.webp" alt="" aria-hidden="true" width="1122" height="1402">
+    <button class="water-card__close" type="button" aria-label="Close animal">Ã—</button>
+    <img class="water-card__image" alt="">
+    <h2 id="animal-title">MOOR FROG</h2>
+    <p id="animal-copy"></p>
+    <a class="water-card__action" href="https://www.ravon.nl/publicaties/atlastekst-heikikker/" target="_blank" rel="noopener">Read more <span aria-hidden="true">â†—</span></a>
+  </aside>
+  <p class="sr-only" id="animal-status" role="status" aria-live="polite"></p>
+</section>
+        </div>
+        <div class="pond-story__space" aria-hidden="true"></div>
+        <div class="pond-exit" aria-hidden="true">
+          <img class="pond-story__bank" src="/water/transitions/botanical-bank-v3.webp" alt="" width="2172" height="1024" loading="lazy" decoding="async" draggable="false">
+        </div>
+      </div>
+      <section class="heathland-scene shop-preview" id="heathland" data-shop-preview aria-labelledby="shop-preview-title">
+        <div class="shop-preview__layout">
+          <div class="shop-preview__illustration">
+            <picture class="shop-preview__picture shop-preview__picture--day"><img class="shop-preview__art" src="/assets/performance-lossless/shop-01-wider-original-view.webp?v=red-carpet-green-trees-1" alt="The fox behind the wooden counter in the Veluwe woodland shop." width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></picture>
+            <picture class="shop-preview__picture shop-preview__picture--night"><source media="(max-width:700px)" srcset="/assets/shop-night/closed-mobile-en-v1.webp"><img class="shop-preview__art" src="/assets/shop-night/closed-desktop-en-v1.webp" alt="The blue shop doors are closed for the night, with warm light behind the windows." width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></picture>
+          </div>
+          <div class="shop-preview__content">
+            <p class="shop-preview__eyebrow" data-shop-en="NEARBY PLACES" data-shop-nl="IN DE BUURT">NEARBY PLACES</p>
+            <h2 class="shop-preview__title" id="shop-preview-title"><span data-shop-en="AROUND" data-shop-nl="ROND">AROUND</span><span data-shop-en="KESHRANGAN" data-shop-nl="KESHRANGAN">KESHRANGAN</span><span data-shop-en="TO EXPLORE." data-shop-nl="TE ONTDEKKEN.">TO EXPLORE.</span></h2>
+            <p class="shop-preview__intro" data-shop-en="Mussoorie hills, Kesharwala View Point, Robber's Cave, Sahastradhara, Tapkeshwar Temple and FRI." data-shop-nl="Mussoorie, Kesharwala View Point, Robber's Cave, Sahastradhara, Tapkeshwar Tempel en FRI.">Mussoorie hills, Kesharwala View Point, Robber's Cave, Sahastradhara, Tapkeshwar Temple and FRI.</p>
+            <a class="fox-button shop-preview__cta" href="/shop/" data-leaf-link data-fox-button data-fox-variant="03" data-fox-motion="ribbon" data-fox-label="Explore nearby places" aria-label="Explore nearby places around Keshrangan"><span class="shop-preview__cta-label"><span data-shop-en="Explore nearby places" data-shop-nl="Ontdek plekken in de buurt">Explore nearby places</span><svg viewBox="0 0 36 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 13h30M22 3l11 10-11 10" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+        </div>
+      </section>
+      </div>
+    </main>
+    <footer class="forest-footer" id="footer" aria-label="Veluwe">
+  <div class="forest-footer__skyline" aria-hidden="true"><svg class="forest-footer__filters" width="0" height="0" focusable="false"><defs><filter id="footer-paper-cutout" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 0 5.4" result="cutout"/><feComposite in="cutout" in2="SourceGraphic" operator="in"/></filter></defs></svg><img class="forest-footer__treeline" src="/assets/footer/background-v10.webp" width="1774" height="887" alt="" loading="lazy" decoding="async" draggable="false"></div>
+  <div class="forest-footer__scene">
+    <div class="forest-footer__content"><nav class="forest-footer__nav" aria-label="Footer navigation">
+      <div class="forest-footer__column"><h3 data-footer-en="CABINS" data-footer-nl="HUISJES">CABINS</h3><a href="/verkennen/boshuis/" data-leaf-link data-footer-en="Woodland Cabin" data-footer-nl="Boshuis">Woodland Cabin</a><a href="/verkennen/heidehuis/" data-leaf-link data-footer-en="Heathland Cottage" data-footer-nl="Heidehuis">Heathland Cottage</a><a href="/verkennen/waterhuis/" data-leaf-link data-footer-en="Lakeside Cabin" data-footer-nl="Waterhuis">Lakeside Cabin</a></div>
+      <div class="forest-footer__column"><h3 data-footer-en="EXPLORE" data-footer-nl="ONTDEK">EXPLORE</h3><a href="#water" data-footer-scroll data-footer-en="The pond" data-footer-nl="De vijver">The pond</a><a href="/shop/" data-leaf-link data-footer-en="Nearby places" data-footer-nl="In de buurt">Nearby places</a><button class="forest-footer__mode" type="button" data-footer-theme aria-label="Switch to night mode">At night</button></div>
+      <div class="forest-footer__column"><h3 data-footer-en="CREDITS &amp; COOKIES" data-footer-nl="CREDITS &amp; COOKIES">CREDITS &amp; COOKIES</h3><a href="https://www.onform.studio/" target="_blank" rel="noopener noreferrer" translate="no" data-footer-en="Site by Bhaavya Kumar" data-footer-nl="Website door Bhaavya Kumar">Site by Bhaavya Kumar</a><a href="/cookies/">Cookies</a><button class="forest-footer__mode forest-footer__music" type="button" data-footer-music aria-haspopup="dialog" aria-controls="footer-music-credits" data-footer-en="Music credits" data-footer-nl="Muziekcredits">Music credits</button></div>
+    </nav></div>
+    <div class="forest-footer__art" aria-hidden="true"><svg class="forest-footer__wordmark" viewBox="0 0 1000 400" focusable="false"><text x="0" y="350" textLength="1000" lengthAdjust="spacingAndGlyphs">VELUWE</text></svg><img class="forest-footer__foreground" src="/assets/footer/foreground-v10.png" width="1774" height="887" alt="" loading="lazy" decoding="async" draggable="false"></div>
+  </div>
+</footer>
+
+    <dialog class="music-credits" id="music-credits" aria-labelledby="music-credits-title">
+      <button class="music-credits__close" type="button" data-close-credits aria-label="Close music credits">Close Ã—</button>
+      <h2 id="music-credits-title">Music for life outdoors</h2>
+      <p><strong>Daytime Â· Almost New</strong><br>Kevin MacLeod (<a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800008" target="_blank" rel="noopener">incompetech.com</a>)<br>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons: By Attribution 4.0</a>.</p>
+      <p><strong>Nighttime Â· Midvinter</strong><br><a href="https://www.scottbuckley.com.au/library/midvinter/" target="_blank" rel="noopener">Scott Buckley</a> â€” released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>.<br><a href="https://www.scottbuckley.com.au/" target="_blank" rel="noopener">www.scottbuckley.com.au</a></p>
+      <p><strong>Shop Â· Furniture Shop</strong><br><a href="https://opengameart.org/content/furniture-shop" target="_blank" rel="noopener noreferrer">SkyleTheFrench Â· OpenGameArt.org</a><br>Released under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0 Universal</a>.</p>
+      <p class="music-credits__note">Original recordings. Played softly, with gentle fades between day and night.</p>
+    </dialog>
+    <script src="/assets/stays/stays.js?v=ca398c385f649d54" defer></script>
+    <script src="/site.js?v=6a8768d1e4363f6f" defer></script>
+    <script src="/assets/hero/sleep-video.js?v=f85e2e9583e1098d" defer></script>
+    <script src="/assets/hero/foliage-video.js?v=f76180fe91987147" defer></script>
+    <script src="/composition.js?v=9d08a0dd7f102ed8" defer></script>
+    <script src="/assets/painted-button-v2/button.js?v=4d5fe04e26c0d7d6" defer></script>
+    <script src="/assets/hero-copy/layout.js?v=33b33563eb718dbe" defer></script>
+    <script src="/assets/insects/cursor-flight.js?v=dc0ab78cfe3bc520" defer></script><script src="/assets/fireflies/fireflies.js?v=9940c65e81da39b1" defer></script>
+    <script src="/assets/fireflies/stays.js?v=397005ed85eb035a" defer></script>
+    <script src="/assets/bees/flowers/flowers.js?v=0be688a6300735c6" defer></script>
+    <script src="/assets/audio/video-sound.js?v=55d2e09cebbade8e" defer></script>
+    <script src="/assets/audio/sound.js?v=092f4aad5976b1ff" defer></script>
+    <script src="/assets/cursor/cursor.js?v=1650463857d852c9" defer></script>
+      <script src="/assets/hero-life/life.js?v=00172b44e5109cce" defer></script>
+  <script src="/assets/smooth-scroll/lenis-1.3.27.min.js?v=80f53e77f1c13e37" defer></script><script src="/assets/smooth-scroll/scroll.js?v=fd708a23ad5445a0" defer></script><script src="/assets/mobile/home-scroll.js?v=9d1eeffc21f61a80" defer></script></body>
+</html>

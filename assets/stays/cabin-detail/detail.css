@@ -1,0 +1,3 @@
+/* Both pages share the approved Heathland Cottage typography and layout. */
+@media(min-width:761px){body[data-cabin="waterhuis"] .booking-note{left:3.4%;right:auto}}
+@media(max-width:760px){body[data-cabin="waterhuis"] .booking-note{margin-left:10px;margin-right:auto}}

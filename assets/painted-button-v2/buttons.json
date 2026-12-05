@@ -1,0 +1,47 @@
+[
+  {
+    "id": "01",
+    "file": "01.webp",
+    "width": 2172,
+    "height": 724,
+    "bbox": [
+      83,
+      86,
+      2089,
+      635
+    ],
+    "transparent_interior_pixels": 16,
+    "interior_pixels_below_half_alpha": 1350,
+    "source": "/Users/finnkitzmann/.codex/generated_images/01a13a46-7b78-75a3-9b89-ef30e62720c7/exec-c7cba9d0-b687-46db-a373-616fd16ef9bc.png"
+  },
+  {
+    "id": "02",
+    "file": "02.webp",
+    "width": 2079,
+    "height": 756,
+    "bbox": [
+      56,
+      82,
+      2021,
+      636
+    ],
+    "transparent_interior_pixels": 68,
+    "interior_pixels_below_half_alpha": 3741,
+    "source": "/Users/finnkitzmann/.codex/generated_images/01a13a46-7b78-75a3-9b89-ef30e62720c7/exec-ac0e5665-a641-43a9-a20e-cba73abf199d.png"
+  },
+  {
+    "id": "03",
+    "file": "03.webp",
+    "width": 2172,
+    "height": 724,
+    "bbox": [
+      46,
+      98,
+      2141,
+      639
+    ],
+    "transparent_interior_pixels": 168,
+    "interior_pixels_below_half_alpha": 7837,
+    "source": "/Users/finnkitzmann/.codex/generated_images/01a13a46-7b78-75a3-9b89-ef30e62720c7/exec-26672a6a-40f4-4f48-9bce-048251a55246.png"
+  }
+]

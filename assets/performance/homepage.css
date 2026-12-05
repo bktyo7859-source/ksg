@@ -1,0 +1,4 @@
+/* Cache the supplied cloud painting instead of rerunning its SVG noise filters. */
+.pond-clouds__layer{background-image:url('/assets/performance/pond-clouds-v01.webp')!important}
+.pond-clouds.is-ambient-paused,.pond-clouds.is-ambient-paused::before,.pond-clouds.is-ambient-paused::after,.pond-clouds.is-ambient-paused .pond-clouds__layer{animation-play-state:paused!important}
+.pond-clouds.is-ambient-paused .pond-clouds__layer{will-change:auto}
